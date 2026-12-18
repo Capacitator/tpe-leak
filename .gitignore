@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/*.parquet
+data/*.npz
+results/samples_*.npz
+results/results_quick.json
+.DS_Store
