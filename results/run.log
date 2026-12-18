@@ -1,0 +1,25 @@
+1916 faces, 62 people, chance = 0.016
+[seed 0] plaintext acc 0.755  (57s)
+[seed 0] b= 2 acc_cipher=0.636 acc_thumb=0.715 psnr_cipher=12.914 psnr_thumb=28.434 ssim_thumb=0.907 reid_thumb=0.308 psnr_recon=33.219 ssim_recon=0.959 reid_recon=0.674  (361s)
+[seed 0] b= 4 acc_cipher=0.443 acc_thumb=0.580 psnr_cipher=12.037 psnr_thumb=23.377 ssim_thumb=0.695 reid_thumb=0.235 psnr_recon=26.204 ssim_recon=0.813 reid_recon=0.416  (616s)
+[seed 0] b= 8 acc_cipher=0.272 acc_thumb=0.466 psnr_cipher=11.413 psnr_thumb=20.018 ssim_thumb=0.406 reid_thumb=0.085 psnr_recon=22.212 ssim_recon=0.594 reid_recon=0.137  (1021s)
+[seed 0] b=16 acc_cipher=0.162 acc_thumb=0.254 psnr_cipher=10.764 psnr_thumb=17.623 ssim_thumb=0.265 reid_thumb=0.046 psnr_recon=19.336 ssim_recon=0.438 reid_recon=0.077  (1457s)
+[seed 0] b=32 acc_cipher=0.071 acc_thumb=0.102 psnr_cipher=9.954 psnr_thumb=15.488 ssim_thumb=0.219 reid_thumb=0.021 psnr_recon=16.616 ssim_recon=0.346 reid_recon=0.037  (1779s)
+[seed 0] rounds= 1 acc_cipher=0.426
+[seed 0] rounds= 2 acc_cipher=0.258
+[seed 0] rounds= 4 acc_cipher=0.289
+[seed 0] rounds= 8 acc_cipher=0.272
+[seed 0] rounds=16 acc_cipher=0.272
+[seed 1] plaintext acc 0.723  (2118s)
+[seed 1] b= 2 acc_cipher=0.553 acc_thumb=0.655 psnr_cipher=12.900 psnr_thumb=28.247 ssim_thumb=0.906 reid_thumb=0.318  (2232s)
+[seed 1] b= 4 acc_cipher=0.439 acc_thumb=0.590 psnr_cipher=12.018 psnr_thumb=23.209 ssim_thumb=0.693 reid_thumb=0.170  (2348s)
+[seed 1] b= 8 acc_cipher=0.295 acc_thumb=0.457 psnr_cipher=11.380 psnr_thumb=19.868 ssim_thumb=0.404 reid_thumb=0.044  (2467s)
+[seed 1] b=16 acc_cipher=0.162 acc_thumb=0.297 psnr_cipher=10.711 psnr_thumb=17.433 ssim_thumb=0.260 reid_thumb=0.021  (2591s)
+[seed 1] b=32 acc_cipher=0.075 acc_thumb=0.100 psnr_cipher=9.882 psnr_thumb=15.318 ssim_thumb=0.215 reid_thumb=0.023  (2734s)
+[seed 2] plaintext acc 0.738  (2784s)
+[seed 2] b= 2 acc_cipher=0.584 acc_thumb=0.713 psnr_cipher=12.915 psnr_thumb=28.423 ssim_thumb=0.907 reid_thumb=0.170  (2908s)
+[seed 2] b= 4 acc_cipher=0.449 acc_thumb=0.607 psnr_cipher=12.047 psnr_thumb=23.358 ssim_thumb=0.694 reid_thumb=0.110  (3020s)
+[seed 2] b= 8 acc_cipher=0.279 acc_thumb=0.426 psnr_cipher=11.410 psnr_thumb=20.003 ssim_thumb=0.405 reid_thumb=0.035  (3135s)
+[seed 2] b=16 acc_cipher=0.185 acc_thumb=0.258 psnr_cipher=10.755 psnr_thumb=17.579 ssim_thumb=0.263 reid_thumb=0.017  (3254s)
+[seed 2] b=32 acc_cipher=0.079 acc_thumb=0.087 psnr_cipher=9.937 psnr_thumb=15.468 ssim_thumb=0.218 reid_thumb=0.021  (3377s)
+done in 3377s

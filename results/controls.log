@@ -1,0 +1,5 @@
+b= 2 psnr_sr=33.455 ssim_sr=0.963 reid_sr=0.678  (192s)
+b= 4 psnr_sr=26.245 ssim_sr=0.816 reid_sr=0.414  (377s)
+b= 8 psnr_sr=22.390 ssim_sr=0.612 reid_sr=0.148  (575s)
+b=16 psnr_sr=19.602 ssim_sr=0.458 reid_sr=0.075  (753s)
+b=32 psnr_sr=17.252 ssim_sr=0.377 reid_sr=0.046  (927s)
