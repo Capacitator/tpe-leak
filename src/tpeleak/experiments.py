@@ -36,6 +36,13 @@ def enc_all(x, key, block, rounds=ROUNDS):
     return np.stack([encrypt(im, key, f"lfw-{i}", block, rounds) for i, im in enumerate(x)])
 
 
+def sample_picks(y, te, n=4):
+    """Positions in te of one test photo each from n different people, spread over the gallery."""
+    people = np.unique(y[te])
+    chosen = people[np.linspace(0, len(people) - 1, n).astype(int)]
+    return np.array([np.flatnonzero(y[te] == p)[0] for p in chosen])
+
+
 def mean_metric(fn, a, b):
     return float(np.mean([fn(p, q) for p, q in zip(a, b)]))
 
@@ -93,8 +100,9 @@ def main():
             print(f"[seed {seed}] b={b:2d} " + " ".join(f"{k}={v:.3f}" for k, v in row.items())
                   + f"  ({time.time() - t0:.0f}s)")
             if seed == seeds[0]:
-                np.savez_compressed(OUT / f"samples_b{b}.npz", plain=x[te[:8]], thumb=t[te[:8]],
-                                    cipher=c[te[:8]], recon=rec[:8])
+                pick = sample_picks(y, te)
+                np.savez_compressed(OUT / f"samples_b{b}.npz", plain=x[te[pick]], thumb=t[te[pick]],
+                                    cipher=c[te[pick]], recon=rec[pick])
 
         for r in ABLATION_ROUNDS if seed == seeds[0] else []:
             c = enc_all(x, key, ABLATION_BLOCK, r)

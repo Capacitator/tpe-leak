@@ -59,23 +59,21 @@ def main(name="results.json"):
     fig.savefig(OUT / "rounds_ablation.png", dpi=180)
 
     shown = [b for b in ("4", "8", "16") if (OUT / f"samples_b{b}.npz").exists()]
-    cols = ["plain", "thumb", "cipher", "recon"]
-    titles = ["original", "thumbnail", "TPE ciphertext", "attack output"]
-    n = 4
-    fig, axes = plt.subplots(len(shown) * n, 4, figsize=(4.4, 1.15 * len(shown) * n))
-    for i, b in enumerate(shown):
-        d = np.load(OUT / f"samples_b{b}.npz")
-        for j in range(n):
-            for k, col in enumerate(cols):
-                a = axes[i * n + j, k]
-                a.imshow(d[col][j])
-                a.set_xticks([]), a.set_yticks([])
-                if i * n + j == 0:
-                    a.set_title(titles[k], fontsize=8)
-                if k == 0 and j == 0:
-                    a.set_ylabel(f"block {b}", fontsize=8)
-    fig.tight_layout(pad=0.2)
-    fig.savefig(OUT / "samples.png", dpi=150)
+    if shown:
+        d = {b: np.load(OUT / f"samples_b{b}.npz") for b in shown}
+        n = len(d[shown[0]]["plain"])
+        cols = [("original", shown[0], "plain")] + [(f"{t}\nblock {b}", b, k) for b in shown
+                for t, k in (("thumbnail", "thumb"), ("ciphertext", "cipher"), ("attack", "recon"))]
+        fig, axes = plt.subplots(n, len(cols), figsize=(1.0 * len(cols), 1.05 * n + 0.35))
+        for i in range(n):
+            for j, (title, b, k) in enumerate(cols):
+                ax = axes[i, j]
+                ax.imshow(d[b][k][i])
+                ax.axis("off")
+                if i == 0:
+                    ax.set_title(title, fontsize=7)
+        fig.tight_layout(pad=0.15, w_pad=0.1, h_pad=0.1)
+        fig.savefig(OUT / "samples.png", dpi=160)
     print("wrote figures to", OUT)
 
 
