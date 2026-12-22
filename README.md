@@ -141,7 +141,7 @@ thumbnail that looks unrecognisable to a person still gave a tiny CNN 45%.
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 ./scripts/get_data.sh                          # ~188 MB, LFW from Hugging Face
-pytest -q                                      # cipher tests, a second or so
+pytest -q                                      # fast tests, no data needed
 PYTHONPATH=src python -m tpeleak.experiments   # ~1 h on CPU, 3 seeds
 PYTHONPATH=src python -m tpeleak.controls      # ~15 min, thumbnail-only inverter
 PYTHONPATH=src python -m tpeleak.figures
@@ -150,6 +150,19 @@ PYTHONPATH=src python -m tpeleak.summarize     # prints the tables above
 
 `--quick` on `experiments` does one seed with a handful of epochs if you only
 want to see it work.
+
+### Reproducing
+
+- Python 3.11. `requirements.txt` only gives minimum versions. The tests
+  pass here with numpy 2.4.6 and torch 2.16.0.
+- Splits, keys and training are all seeded, and everything runs on CPU.
+  The seed 0 plaintext accuracy comes out the same when re-run on my M1.
+  I have not checked other machines, so expect small differences there.
+- `experiments` overwrites `results/results.json` and `controls` overwrites
+  `results/controls.json`, so `git diff results/` shows what moved.
+  `--quick` writes to `results_quick.json` instead.
+- `summarize` only reads those two JSON files, so you can print the tables
+  without downloading data or training anything.
 
 ## Limits, honestly
 
