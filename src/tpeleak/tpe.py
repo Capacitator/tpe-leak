@@ -56,7 +56,14 @@ def _round_material(rng: np.random.Generator, n: int, L: int):
     return perm, shift
 
 
+def _check_uint8(img: np.ndarray) -> None:
+    # floats would be truncated and values outside 0..255 would wrap, silently
+    if img.dtype != np.uint8:
+        raise TypeError(f"expected a uint8 image, got {img.dtype}")
+
+
 def encrypt(img: np.ndarray, key: bytes, image_id: str, block: int, rounds: int = 16) -> np.ndarray:
+    _check_uint8(img)
     if block == 1:  # degenerate case: thumbnail == image, nothing to hide
         return img.copy()
     if (block * block) % 2:
@@ -79,6 +86,7 @@ def encrypt(img: np.ndarray, key: bytes, image_id: str, block: int, rounds: int 
 
 
 def decrypt(cipher: np.ndarray, key: bytes, image_id: str, block: int, rounds: int = 16) -> np.ndarray:
+    _check_uint8(cipher)
     if block == 1:
         return cipher.copy()
     rows, shape = _to_blocks(cipher, block)
