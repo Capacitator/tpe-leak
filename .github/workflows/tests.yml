@@ -8,6 +8,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      # the cipher tests only need numpy, no point pulling torch in CI
+      # cipher and split tests only need numpy, quick to fail
       - run: pip install numpy pytest
       - run: pytest -q
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # CPU wheel, the default one drags in all of CUDA
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy pytest
+      - run: pytest -q tests/test_models.py
