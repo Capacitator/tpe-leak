@@ -2,10 +2,11 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import numpy as np
 
-from .experiments import OUT
+OUT = Path(__file__).resolve().parents[2] / "results"  # not from .experiments: that needs torch
 
 
 def ms(vals):
@@ -30,12 +31,14 @@ def main():
 
     r0 = runs[0]["blocks"]
     print("\n| block | PSNR thumb | PSNR inverter (cipher+thumb) | PSNR control (thumb only) "
-          "| re-ID thumb | re-ID inverter | re-ID control |")
-    print("|---|---|---|---|---|---|---|")
+          "| re-ID thumb | re-ID inverter | re-ID control | re-ID thumb, all seeds: mean (range) |")
+    print("|---|---|---|---|---|---|---|---|")
     for b in blocks:
         c = ctl["blocks"][b]
+        raw = [r["blocks"][b]["reid_thumb"] for r in runs]
         print(f"| {b} | {r0[b]['psnr_thumb']:.2f} | {r0[b]['psnr_recon']:.2f} | {c['psnr_sr']:.2f} "
-              f"| {r0[b]['reid_thumb']:.3f} | {r0[b]['reid_recon']:.3f} | {c['reid_sr']:.3f} |")
+              f"| {r0[b]['reid_thumb']:.3f} | {r0[b]['reid_recon']:.3f} | {c['reid_sr']:.3f} "
+              f"| {np.mean(raw):.3f} ({min(raw):.3f} to {max(raw):.3f}) |")
 
     abl = runs[0]["ablation"]
     print("\n| rounds | " + " | ".join(sorted(abl, key=int)) + " |")

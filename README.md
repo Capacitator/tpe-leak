@@ -25,18 +25,22 @@ that experiment. It runs on a laptop CPU (8 GB M1, no GPU) in about an hour.
    whole face is an 8x8 grid of colours. A CNN with 80k parameters still picks
    the right person out of 62 **45%** of the time (chance is 1.6%, no
    encryption is 74%). At block 16, a 4x4 grid, it is still 27%.
-3. **A face prior beats the "it's blurry, so it's private" argument.** A small
-   U-Net trained on other people's faces turns a block-4 thumbnail into a face
-   that an ordinary face classifier recognises 41% of the time, against 24% for
-   the raw thumbnail. It even brings back glasses at block 8 (see the grid
-   below). None of that comes from the cipher; it comes from knowing what faces
-   look like.
+3. **A learned prior beats the "it's blurry, so it's private" argument.** A
+   small U-Net trained on other photos of the same 62 people turns a block-4
+   thumbnail into a face that an ordinary face classifier recognises 41% of the
+   time (one seed). The raw thumbnail gets 17% on average over three seeds, from
+   11% to 24%; the 24% is the seed the U-Net was trained with. It even brings
+   back glasses at block 8 (see the grid below). None of that comes from the
+   cipher; it comes from knowing what faces, and these faces, look like. I have
+   not tested a U-Net that never saw the people it reconstructs.
 4. **One encryption round is not enough, two are.** At block 8, one round lets
    the ciphertext CNN reach 43%. From two rounds on it sits at 26-29%, the
    same as sixteen. Against this attacker the last 14 rounds buy nothing, and
    cutting them makes encryption ~8x faster.
 
 ![privacy curve](results/privacy_curve.png)
+
+The dotted line (inversion) is one seed, the other two are the mean of three.
 
 ## Setup
 
@@ -66,7 +70,8 @@ attacker, because I'd rather overestimate the leak than underestimate it.
    only. This is the leak TPE admits to.
 3. *Invert.* A small U-Net takes ciphertext + thumbnail and tries to output
    the original face. Then a face classifier trained on normal photos tries to
-   recognise the result.
+   recognise the result. The U-Net learns from the training photos, so it has
+   seen every person in the test set, but not the test photos.
 4. *Control for 3.* The same U-Net with the ciphertext input blanked, so it
    only sees the thumbnail. Without this you can't tell "the cipher leaked"
    apart from "the network learned what faces look like".
@@ -91,17 +96,21 @@ Identification, 3 seeds (mean ± std over seeds):
 
 Inversion (seed 0). PSNR in dB against the original; re-ID = accuracy of a
 classifier trained on normal photos when it is shown the attacker's output.
-"Control" is the same network with the ciphertext blanked:
+"Control" is the same network with the ciphertext blanked. The last column needs
+no inverter, so it exists for all three seeds: each seed has its own split and
+its own classifier. Seed 0 is the best or second best of the three at every block
+size, so compare the inverter with "re-ID thumb" (same seed, same classifier)
+and use the last column for how well the raw thumbnail does in general.
 
-| block | PSNR thumb | PSNR inverter (cipher+thumb) | PSNR control (thumb only) | re-ID thumb | re-ID inverter | re-ID control |
-|---|---|---|---|---|---|---|
-| 2 | 28.43 | 33.22 | 33.45 | 0.308 | 0.674 | 0.678 |
-| 4 | 23.38 | 26.20 | 26.24 | 0.235 | 0.416 | 0.414 |
-| 8 | 20.02 | 22.21 | 22.39 | 0.085 | 0.137 | 0.148 |
-| 16 | 17.62 | 19.34 | 19.60 | 0.046 | 0.077 | 0.075 |
-| 32 | 15.49 | 16.62 | 17.25 | 0.021 | 0.037 | 0.046 |
+| block | PSNR thumb | PSNR inverter (cipher+thumb) | PSNR control (thumb only) | re-ID thumb | re-ID inverter | re-ID control | re-ID thumb, all seeds: mean (range) |
+|---|---|---|---|---|---|---|---|
+| 2 | 28.43 | 33.22 | 33.45 | 0.308 | 0.674 | 0.678 | 0.265 (0.170 to 0.318) |
+| 4 | 23.38 | 26.20 | 26.24 | 0.235 | 0.416 | 0.414 | 0.172 (0.110 to 0.235) |
+| 8 | 20.02 | 22.21 | 22.39 | 0.085 | 0.137 | 0.148 | 0.055 (0.035 to 0.085) |
+| 16 | 17.62 | 19.34 | 19.60 | 0.046 | 0.077 | 0.075 | 0.028 (0.017 to 0.046) |
+| 32 | 15.49 | 16.62 | 17.25 | 0.021 | 0.037 | 0.046 | 0.021 (0.021 to 0.023) |
 
-The control is equal or slightly better everywhere. Giving the network the
+The control is better or within one test photo (of 481) everywhere. Giving the network the
 ciphertext on top of the thumbnail only adds noise for it to ignore.
 
 Rounds, block 8, seed 0:
@@ -173,6 +182,11 @@ want to see it work.
   well, so these numbers are a floor on the leak, not a ceiling.
 - The inversion attack and the rounds ablation are one seed. The ID numbers
   are three seeds, mean ± std.
+- Everyone in the test set is also in the training set, with other photos. That
+  is the point for identification, but it can flatter the inverter. Photos from
+  the same event can also end up on both sides of the split; I did not check.
+- 1.6% is a uniform guess. Always naming one person with 40 photos gets 10 of
+  the 481 test photos, 2.1%, so the raw thumbnail at block 32 is at chance.
 - The cipher uses NumPy's PCG64 seeded from HMAC-SHA256. Fine for measuring
   leakage, not something to protect real photos with.
 - One TPE family (pair substitution). Schemes that keep a different summary
